@@ -1,0 +1,307 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact - Family Game{% endblock %}
+
+{% block body %}
+<style>
+    .contact-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    .page-title {
+        font-size: 3rem;
+        color: #00CCFF;
+        text-align: center;
+        margin-bottom: 1rem;
+        text-shadow: 0 0 15px rgba(0, 204, 255, 0.6);
+    }
+
+    .page-subtitle {
+        text-align: center;
+        color: #EAEAEA;
+        font-size: 1.2rem;
+        margin-bottom: 4rem;
+    }
+
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+
+    .contact-info {
+        background: rgba(30, 30, 50, 0.6);
+        border: 2px solid rgba(0, 204, 255, 0.3);
+        border-radius: 15px;
+        padding: 2.5rem;
+    }
+
+    .contact-info h2 {
+        color: #00CCFF;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid rgba(0, 204, 255, 0.3);
+        padding-bottom: 1rem;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: rgba(0, 204, 255, 0.05);
+        border-radius: 10px;
+        border: 1px solid rgba(0, 204, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .info-item:hover {
+        background: rgba(0, 204, 255, 0.1);
+        border-color: rgba(0, 204, 255, 0.4);
+        transform: translateX(5px);
+    }
+
+    .info-icon {
+        font-size: 2rem;
+        min-width: 40px;
+    }
+
+    .info-content h3 {
+        color: #FF5733;
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .info-content p {
+        color: #EAEAEA;
+        line-height: 1.6;
+    }
+
+    .info-content a {
+        color: #00CCFF;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .info-content a:hover {
+        color: #FF5733;
+    }
+
+    .contact-form {
+        background: rgba(30, 30, 50, 0.6);
+        border: 2px solid rgba(0, 204, 255, 0.3);
+        border-radius: 15px;
+        padding: 2.5rem;
+    }
+
+    .contact-form h2 {
+        color: #00CCFF;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid rgba(0, 204, 255, 0.3);
+        padding-bottom: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        color: #00CCFF;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.3);
+        border: 2px solid rgba(0, 204, 255, 0.3);
+        border-radius: 8px;
+        color: #EAEAEA;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #00CCFF;
+        box-shadow: 0 0 10px rgba(0, 204, 255, 0.3);
+    }
+
+    .form-group textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 1.2rem;
+        background: linear-gradient(135deg, #00CCFF 0%, #0099CC 100%);
+        color: #11111F;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(135deg, #FF5733 0%, #CC4429 100%);
+        box-shadow: 0 4px 15px rgba(255, 87, 51, 0.4);
+        transform: translateY(-2px);
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 3rem;
+        color: #00CCFF;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+        color: #FF5733;
+    }
+
+    @media (max-width: 968px) {
+        .contact-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+        }
+
+        .contact-info,
+        .contact-form {
+            padding: 2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .contact-page {
+            padding: 2rem 1rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+        }
+
+        .info-item {
+            flex-direction: column;
+            gap: 1rem;
+        }
+    }
+</style>
+
+<div class="contact-page">
+    <h1 class="page-title">📞 Contactez-nous</h1>
+    <p class="page-subtitle">Notre équipe est là pour vous aider</p>
+
+    <div class="contact-container">
+        <!-- Informations de contact -->
+        <div class="contact-info">
+            <h2>Nos coordonnées</h2>
+
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-content">
+                    <h3>Adresse</h3>
+                    <p>Family Game SAS<br>
+                    123 Rue du Gaming<br>
+                    75001 Paris, France</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📧</div>
+                <div class="info-content">
+                    <h3>Email</h3>
+                    <p><a href="mailto:contact@familygame.fr">contact@familygame.fr</a></p>
+                    <p>Réponse sous 24h ouvrées</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📱</div>
+                <div class="info-content">
+                    <h3>Téléphone</h3>
+                    <p><a href="tel:+33123456789">+33 1 23 45 67 89</a></p>
+                    <p>Du lundi au vendredi<br>
+                    9h00 - 18h00</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">💬</div>
+                <div class="info-content">
+                    <h3>Réseaux sociaux</h3>
+                    <p>Suivez-nous sur :</p>
+                    <p>
+                        <a href="#" style="margin-right: 1rem;">Facebook</a>
+                        <a href="#" style="margin-right: 1rem;">Twitter</a>
+                        <a href="#">Instagram</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulaire de contact -->
+        <div class="contact-form">
+            <h2>Envoyez-nous un message</h2>
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="name">Nom complet *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Téléphone</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Sujet *</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Sélectionnez un sujet</option>
+                        <option value="commande">Question sur une commande</option>
+                        <option value="produit">Information produit</option>
+                        <option value="retour">Retour / Échange</option>
+                        <option value="technique">Support technique</option>
+                        <option value="autre">Autre demande</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    📨 Envoyer le message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <a href="{{ path('app_home') }}" class="back-link">← Retour à l'accueil</a>
+</div>
+{% endblock %}

@@ -1,17 +1,459 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Family Game - Boutique & Blog{% endblock %}</title>
+        <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png">
         {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('build/app.css') }}">
         {% endblock %}
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background-color: #11111F;
+                color: #EAEAEA;
+                line-height: 1.6;
+            }
+
+            /* Header Styles */
+            .site-header {
+                background-color: rgba(17, 17, 31, 0.95);
+                border-bottom: 2px solid #00CCFF;
+                padding: 1.5rem 2rem;
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                box-shadow: 0 4px 20px rgba(0, 204, 255, 0.2);
+            }
+
+            .header-container {
+                max-width: 1400px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .logo img {
+                height: 60px;
+                width: auto;
+                transition: transform 0.3s ease, filter 0.3s ease;
+            }
+
+            .logo:hover img {
+                transform: scale(1.05);
+                filter: drop-shadow(0 0 15px rgba(0, 204, 255, 0.8));
+            }
+
+            .main-nav ul {
+                display: flex;
+                list-style: none;
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+
+            .main-nav a {
+                color: #EAEAEA;
+                text-decoration: none;
+                font-size: 1.1rem;
+                padding: 0.5rem 1rem;
+                border-radius: 5px;
+                transition: all 0.3s ease;
+                border: 1px solid transparent;
+                position: relative;
+            }
+
+            .main-nav a:hover {
+                color: #00CCFF;
+                border-color: #00CCFF;
+                box-shadow: 0 0 10px rgba(0, 204, 255, 0.4);
+            }
+
+            /* Burger Menu Button */
+            .burger-menu {
+                display: none;
+                flex-direction: column;
+                gap: 5px;
+                cursor: pointer;
+                padding: 8px;
+                z-index: 1001;
+                transition: all 0.3s ease;
+            }
+
+            .burger-menu span {
+                width: 30px;
+                height: 3px;
+                background: #00CCFF;
+                border-radius: 3px;
+                transition: all 0.3s ease;
+                box-shadow: 0 0 10px rgba(0, 204, 255, 0.5);
+            }
+
+            .burger-menu.active span:nth-child(1) {
+                transform: rotate(45deg) translateY(11px);
+                background: #FF5733;
+            }
+
+            .burger-menu.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .burger-menu.active span:nth-child(3) {
+                transform: rotate(-45deg) translateY(-11px);
+                background: #FF5733;
+            }
+
+            /* Mobile Menu Overlay */
+            .mobile-menu-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                z-index: 999;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .mobile-menu-overlay.active {
+                opacity: 1;
+            }
+
+            /* Mobile Menu Panel */
+            .mobile-menu-panel {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: 100%;
+                background: linear-gradient(180deg, #1a1a2e 0%, #11111f 100%);
+                z-index: 1000;
+                padding: 6rem 2rem 2rem;
+                box-shadow: -5px 0 30px rgba(0, 204, 255, 0.3);
+                transition: right 0.3s ease;
+                overflow-y: auto;
+                border-left: 3px solid #00CCFF;
+            }
+
+            .mobile-menu-panel.active {
+                right: 0;
+            }
+
+            .mobile-menu-panel ul {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .mobile-menu-panel li {
+                opacity: 0;
+                transform: translateX(50px);
+                transition: all 0.3s ease;
+            }
+
+            .mobile-menu-panel.active li {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            .mobile-menu-panel.active li:nth-child(1) { transition-delay: 0.1s; }
+            .mobile-menu-panel.active li:nth-child(2) { transition-delay: 0.15s; }
+            .mobile-menu-panel.active li:nth-child(3) { transition-delay: 0.2s; }
+            .mobile-menu-panel.active li:nth-child(4) { transition-delay: 0.25s; }
+            .mobile-menu-panel.active li:nth-child(5) { transition-delay: 0.3s; }
+            .mobile-menu-panel.active li:nth-child(6) { transition-delay: 0.35s; }
+
+            .mobile-menu-panel a {
+                color: #EAEAEA;
+                text-decoration: none;
+                font-size: 1.3rem;
+                padding: 1rem;
+                border-radius: 10px;
+                transition: all 0.3s ease;
+                border: 2px solid transparent;
+                display: flex;
+                align-items: center;
+                gap: 0.8rem;
+                background: rgba(255, 255, 255, 0.03);
+            }
+
+            .mobile-menu-panel a:hover {
+                color: #00CCFF;
+                border-color: #00CCFF;
+                background: rgba(0, 204, 255, 0.1);
+                box-shadow: 0 0 15px rgba(0, 204, 255, 0.3);
+                transform: translateX(5px);
+            }
+
+            /* Responsive Navigation */
+            @media (max-width: 1024px) {
+                .burger-menu {
+                    display: flex;
+                }
+
+                .mobile-menu-overlay {
+                    display: block;
+                }
+
+                .main-nav {
+                    display: none;
+                }
+
+                .header-container {
+                    flex-direction: row;
+                    justify-content: space-between;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .site-header {
+                    padding: 1rem;
+                }
+
+                .logo img {
+                    height: 50px;
+                }
+            }
+
+            @media (max-width: 480px) {
+
+            /* Cart Badge */
+            .cart-link {
+                position: relative;
+            }
+
+            .cart-badge {
+                position: absolute;
+                top: -8px;
+                right: -8px;
+                background: linear-gradient(135deg, #FF5733, #CC4429);
+                color: white;
+                font-size: 0.75rem;
+                font-weight: bold;
+                padding: 2px 6px;
+                border-radius: 50%;
+                min-width: 20px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 8px rgba(255, 87, 51, 0.6);
+                animation: badgePulse 2s ease-in-out infinite;
+            }
+
+            @keyframes badgePulse {
+                0%, 100% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.1);
+                }
+            }
+
+            .cart-badge.empty {
+                display: none;
+            }
+
+            /* Main Content */
+            .main-content {
+                min-height: calc(100vh - 200px);
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 2rem;
+            }
+
+            @media (max-width: 768px) {
+                .main-content {
+                    padding: 1rem;
+                }
+            }
+
+            /* Footer Styles */
+            .site-footer {
+                background-color: rgba(17, 17, 31, 0.95);
+                border-top: 2px solid #FF5733;
+                padding: 2rem;
+                margin-top: 4rem;
+                text-align: center;
+                width: 100%;
+            }
+
+            .footer-content {
+                max-width: 1400px;
+                margin: 0 auto;
+                width: 100%;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .footer-content p {
+                color: #EAEAEA;
+                font-size: 0.95rem;
+                margin: 0 0 1rem 0;
+                text-align: center;
+                width: 100%;
+            }
+
+            .footer-links {
+                margin-top: 0.5rem;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                flex-wrap: wrap;
+                width: 100%;
+            }
+
+            .footer-links a {
+                color: #00CCFF;
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+            .footer-links a:hover {
+                color: #FF5733;
+            }
+        </style>
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <header class="site-header">
+            <div class="header-container">
+                <a href="{{ path('app_home') }}" class="logo">
+                    <img src="{{ asset('images/logo.png') }}" alt="Family Game">
+                </a>
+                
+                <!-- Burger Menu Button -->
+                <div class="burger-menu" id="burgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                        <li><a href="{{ path('app_shop') }}">Boutique</a></li>
+                        <li><a href="{{ path('app_blog') }}">Blog</a></li>
+                        <li class="cart-link">
+                            <a href="{{ path('app_cart') }}">
+                                🛒 Panier
+                                {% set cartCount = app.session.get('cart', {})|length > 0 ? app.session.get('cart', {})|reduce((carry, item) => carry + item.quantity, 0) : 0 %}
+                                <span class="cart-badge{% if cartCount == 0 %} empty{% endif %}" id="cart-badge">{{ cartCount }}</span>
+                            </a>
+                        </li>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <li><a href="/admin" style="color: #FF5733;">⚙️ Admin</a></li>
+                        {% endif %}
+                        {% if app.user %}
+                            <li><a href="{{ path('app_dashboard') }}" style="color: #00FF7F;">👤 Dashboard</a></li>
+                            <li><a href="{{ path('app_logout') }}">🚪 Déconnexion</a></li>
+                        {% else %}
+                            <li><a href="{{ path('app_login') }}">🔑 Connexion</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+
+        <!-- Mobile Menu Panel -->
+        <nav class="mobile-menu-panel" id="mobileMenu">
+            <ul>
+                <li><a href="{{ path('app_home') }}">🏠 Accueil</a></li>
+                <li><a href="{{ path('app_shop') }}">🛍️ Boutique</a></li>
+                <li><a href="{{ path('app_blog') }}">📝 Blog</a></li>
+                <li>
+                <li><a href="{{ path('app_cart') }}">
+                        🛒 Panier
+                        {% set cartCount = app.session.get('cart', {})|length > 0 ? app.session.get('cart', {})|reduce((carry, item) => carry + item.quantity, 0) : 0 %}
+                        <span class="cart-badge{% if cartCount == 0 %} empty{% endif %}">{{ cartCount }}</span>
+                    </a>
+                </li>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <li><a href="/admin">⚙️ Admin</a></li>
+                {% endif %}
+                {% if app.user %}
+                    <li><a href="{{ path('app_dashboard') }}">👤 Dashboard</a></li>
+                    <li><a href="{{ path('app_logout') }}">🚪 Déconnexion</a></li>
+                {% else %}
+                    <li><a href="{{ path('app_login') }}">🔑 Connexion</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+
+        <script>
+            // Burger Menu Toggle
+            document.addEventListener('DOMContentLoaded', function() {
+                const burgerMenu = document.getElementById('burgerMenu');
+                const mobileMenu = document.getElementById('mobileMenu');
+                const mobileOverlay = document.getElementById('mobileOverlay');
+
+                if (!burgerMenu || !mobileMenu || !mobileOverlay) {
+                    return;
+                }
+
+                function toggleMenu() {
+                    burgerMenu.classList.toggle('active');
+                    mobileMenu.classList.toggle('active');
+                    mobileOverlay.classList.toggle('active');
+                    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+                }
+
+                burgerMenu.addEventListener('click', toggleMenu);
+                mobileOverlay.addEventListener('click', toggleMenu);
+
+                // Close menu when clicking on a link
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (mobileMenu.classList.contains('active')) {
+                            toggleMenu();
+                        }
+                    });
+                });
+            });
+        </script>
+
+        <main class="main-content">
+            {% block body %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-content" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-left: auto; margin-right: auto;">
+                <p style="text-align: center; margin-left: auto; margin-right: auto;">&copy; {{ "now"|date("Y") }} Family Game - Tous droits réservés</p>
+                <div class="footer-links" style="text-align: center; justify-content: center; margin-left: auto; margin-right: auto;">
+                    <a href="{{ path('app_legal') }}">Mentions légales</a>
+                    <a href="{{ path('app_cgv') }}">CGV</a>
+                    <a href="{{ path('app_contact') }}">Contact</a>
+                </div>
+            </div>
+        </footer>
     </body>
 </html>

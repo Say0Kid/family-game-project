@@ -1,0 +1,381 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} - Family Game{% endblock %}
+
+{% block body %}
+<style>
+    .product-detail {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .breadcrumb {
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+    }
+
+    .breadcrumb a {
+        color: #00CCFF;
+        text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+        color: #FF5733;
+    }
+
+    .breadcrumb span {
+        color: #AAAAAA;
+        margin: 0 0.5rem;
+    }
+
+    .product-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        margin-bottom: 3rem;
+    }
+
+    .product-image {
+        background: rgba(30, 30, 50, 0.6);
+        border-radius: 15px;
+        padding: 3rem;
+        text-align: center;
+        border: 2px solid rgba(0, 204, 255, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .product-image img {
+        max-width: 100%;
+        max-height: 500px;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+
+    .product-placeholder {
+        font-size: 8rem;
+        color: #00CCFF;
+        opacity: 0.7;
+    }
+
+    .product-info h1 {
+        font-size: 3rem;
+        color: #00CCFF;
+        margin-bottom: 1rem;
+        text-shadow: 0 0 15px rgba(0, 204, 255, 0.6);
+    }
+
+    .product-price {
+        font-size: 2.5rem;
+        color: #FF5733;
+        font-weight: bold;
+        text-shadow: 0 0 10px rgba(255, 87, 51, 0.5);
+        margin-bottom: 1.5rem;
+    }
+
+    .product-stock {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+
+    .stock-available {
+        color: #00FF88;
+    }
+
+    .stock-limited {
+        color: #FFAA00;
+    }
+
+    .stock-out {
+        color: #FF5733;
+    }
+
+    .product-description {
+        color: #EAEAEA;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: rgba(30, 30, 50, 0.3);
+        border-radius: 10px;
+        border-left: 4px solid #00CCFF;
+    }
+
+    .product-actions {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #00CCFF 0%, #0099CC 100%);
+        color: #11111F;
+        box-shadow: 0 4px 20px rgba(0, 204, 255, 0.4);
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #FF5733 0%, #CC4429 100%);
+        box-shadow: 0 6px 30px rgba(255, 87, 51, 0.6);
+        transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: #00CCFF;
+        border: 2px solid #00CCFF;
+    }
+
+    .btn-secondary:hover {
+        background: rgba(0, 204, 255, 0.1);
+        box-shadow: 0 4px 15px rgba(0, 204, 255, 0.3);
+    }
+
+    .product-details {
+        background: rgba(30, 30, 50, 0.6);
+        border-radius: 15px;
+        padding: 2rem;
+        border: 2px solid rgba(255, 87, 51, 0.3);
+    }
+
+    .product-details h3 {
+        color: #FF5733;
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 0 10px rgba(255, 87, 51, 0.5);
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .detail-item {
+        padding: 1rem;
+        background: rgba(17, 17, 31, 0.5);
+        border-radius: 8px;
+        border-left: 4px solid #00CCFF;
+    }
+
+    .detail-label {
+        color: #AAAAAA;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .detail-value {
+        color: #EAEAEA;
+        font-size: 1.1rem;
+        font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+        .product-layout {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .product-info h1 {
+            font-size: 2rem;
+        }
+        
+        .product-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="product-detail">
+    <nav class="breadcrumb">
+        <a href="{{ path('app_home') }}">Accueil</a>
+        <span>></span>
+        <a href="{{ path('app_shop') }}">Boutique</a>
+        <span>></span>
+        <span>{{ product.name }}</span>
+    </nav>
+
+    <div class="product-layout">
+        <div class="product-image">
+            {% if product.image %}
+                <img src="{{ asset('uploads/products/' ~ product.image) }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="product-placeholder">🎮</div>
+            {% endif %}
+        </div>
+
+        <div class="product-info">
+            <h1>{{ product.name }}</h1>
+            
+            <div class="product-price">{{ (product.price / 100)|number_format(2, ',', '') }} €</div>
+            
+            <div class="product-stock">
+                {% if product.stock > 10 %}
+                    <span class="stock-available">✅ En stock ({{ product.stock }} disponibles)</span>
+                {% elseif product.stock > 0 %}
+                    <span class="stock-limited">⚠️ Stock limité ({{ product.stock }} restants)</span>
+                {% else %}
+                    <span class="stock-out">❌ Rupture de stock</span>
+                {% endif %}
+            </div>
+
+            {% if product.description %}
+                <div class="product-description">
+                    {{ product.description|nl2br }}
+                </div>
+            {% endif %}
+
+            <div class="product-actions">
+                {% if product.stock > 0 %}
+                    <button class="btn btn-primary" onclick="addToCart({{ product.id }})">🛒 Ajouter au panier</button>
+                {% endif %}
+                <a href="{{ path('app_shop') }}" class="btn btn-secondary">← Retour à la boutique</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-details">
+        <h3>📊 Informations produit</h3>
+        <div class="detail-grid">
+            <div class="detail-item">
+                <div class="detail-label">Référence</div>
+                <div class="detail-value">#{{ '%06d'|format(product.id) }}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Stock disponible</div>
+                <div class="detail-value">{{ product.stock }} unités</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Prix unitaire</div>
+                <div class="detail-value">{{ (product.price / 100)|number_format(2, ',', '') }} €</div>
+            </div>
+            {% if product.category %}
+                <div class="detail-item">
+                    <div class="detail-label">Catégorie</div>
+                    <div class="detail-value">{{ product.category.name }}</div>
+                </div>
+            {% endif %}
+            <div class="detail-item">
+                <div class="detail-label">Ajouté le</div>
+                <div class="detail-value">{{ product.createdAt|date('d/m/Y') }}</div>
+            </div>
+            {% if product.updatedAt %}
+                <div class="detail-item">
+                    <div class="detail-label">Dernière MAJ</div>
+                    <div class="detail-value">{{ product.updatedAt|date('d/m/Y') }}</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        function updateCartBadge() {
+            fetch('/panier/count', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                const badge = document.getElementById('cart-badge');
+                if (badge) {
+                    badge.textContent = data.count;
+                    if (data.count > 0) {
+                        badge.classList.remove('empty');
+                    } else {
+                        badge.classList.add('empty');
+                    }
+                }
+            })
+            .catch(error => console.error('Error updating cart badge:', error));
+        }
+
+        function addToCart(productId) {
+            fetch(`/panier/ajouter/${productId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'quantity=1'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Mettre à jour le badge
+                    updateCartBadge();
+                    
+                    // Notification stylée
+                    const notification = document.createElement('div');
+                    notification.style.cssText = `
+                        position: fixed;
+                        top: 100px;
+                        right: 20px;
+                        background: linear-gradient(135deg, #00CCFF, #0099CC);
+                        color: #11111F;
+                        padding: 1rem 2rem;
+                        border-radius: 10px;
+                        box-shadow: 0 4px 20px rgba(0, 204, 255, 0.6);
+                        font-weight: bold;
+                        z-index: 9999;
+                        animation: slideIn 0.3s ease-out;
+                    `;
+                    notification.innerHTML = '✅ Produit ajouté au panier !';
+                    document.body.appendChild(notification);
+                    
+                    setTimeout(() => {
+                        notification.style.animation = 'slideOut 0.3s ease-in';
+                        setTimeout(() => notification.remove(), 300);
+                    }, 2000);
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Une erreur est survenue');
+            });
+        }
+    </script>
+    <style>
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+    </style>
+{% endblock %}

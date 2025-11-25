@@ -1,0 +1,256 @@
+<style>
+    /* Live Stats Banner */
+    .live-stats-banner {
+        background: linear-gradient(90deg, #1a1a2e 0%, #0f0f1e 50%, #1a1a2e 100%);
+        border-top: 2px solid #00CCFF;
+        border-bottom: 2px solid #00CCFF;
+        padding: 1.5rem 0;
+        overflow: hidden;
+        position: relative;
+        margin: 0;
+        margin-left: calc(-50vw + 50%);
+        margin-right: calc(-50vw + 50%);
+        width: 100vw;
+        margin-bottom: 4rem;
+    }
+
+    .live-stats-banner::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 204, 255, 0.1), transparent);
+        animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+        0% { left: -100%; }
+        100% { left: 100%; }
+    }
+
+    .stats-scroll {
+        display: flex;
+        gap: 4rem;
+        animation: scroll 30s linear infinite;
+        width: fit-content;
+    }
+
+    @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    .stats-scroll:hover {
+        animation-play-state: paused;
+    }
+
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        white-space: nowrap;
+        padding: 0 2rem;
+        border-left: 2px solid rgba(0, 204, 255, 0.3);
+    }
+
+    .stat-item:first-child {
+        border-left: none;
+    }
+
+    .stat-icon {
+        font-size: 2rem;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    .stat-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stat-label {
+        color: #AAAAAA;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .stat-value {
+        color: #00CCFF;
+        font-size: 1.3rem;
+        font-weight: bold;
+        text-shadow: 0 0 10px rgba(0, 204, 255, 0.6);
+    }
+
+    .stat-value.highlight {
+        color: #FF5733;
+        text-shadow: 0 0 10px rgba(255, 87, 51, 0.6);
+    }
+
+    .stat-badge {
+        background: linear-gradient(135deg, #FF5733, #CC4429);
+        color: white;
+        padding: 0.2rem 0.6rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: bold;
+        margin-left: 0.5rem;
+        animation: badgeBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes badgeBounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+    }
+
+    @media (max-width: 768px) {
+        .live-stats-banner {
+            padding: 1rem 0;
+        }
+
+        .stats-scroll {
+            gap: 2rem;
+        }
+
+        .stat-item {
+            padding: 0 1rem;
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+        }
+    }
+</style>
+
+<!-- Live Stats Banner -->
+<section class="live-stats-banner">
+    <div class="stats-scroll">
+        <!-- First set of stats -->
+        <div class="stat-item">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+                <span class="stat-label">En ligne maintenant</span>
+                <span class="stat-value live-stat-online">42</span>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">🎮</div>
+            <div class="stat-content">
+                <span class="stat-label">Membres Discord</span>
+                <span class="stat-value highlight">2,847<span class="stat-badge">+12</span></span>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">📢</div>
+            <div class="stat-content">
+                <span class="stat-label">Dernière annonce</span>
+                <span class="stat-value">Tournoi Fortnite ce week-end ! 🏆</span>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-content">
+                <span class="stat-label">Activité Discord</span>
+                <span class="stat-value">156 messages aujourd'hui</span>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">🎁</div>
+            <div class="stat-content">
+                <span class="stat-label">Discord News</span>
+                <span class="stat-value">Nouveau salon Valorant disponible !</span>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-content">
+                <span class="stat-label">Serveurs actifs</span>
+                <span class="stat-value highlight">7/8</span>
+            </div>
+        </div>
+
+        <!-- Duplicate for seamless loop -->
+        <div class="stat-item">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+                <span class="stat-label">En ligne maintenant</span>
+                <span class="stat-value live-stat-online">42</span>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">🎮</div>
+            <div class="stat-content">
+                <span class="stat-label">Membres Discord</span>
+                <span class="stat-value highlight">2,847<span class="stat-badge">+12</span></span>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">📢</div>
+            <div class="stat-content">
+                <span class="stat-label">Dernière annonce</span>
+                <span class="stat-value">Tournoi Fortnite ce week-end ! 🏆</span>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-content">
+                <span class="stat-label">Activité Discord</span>
+                <span class="stat-value">156 messages aujourd'hui</span>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">🎁</div>
+            <div class="stat-content">
+                <span class="stat-label">Discord News</span>
+                <span class="stat-value">Nouveau salon Valorant disponible !</span>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-content">
+                <span class="stat-label">Serveurs actifs</span>
+                <span class="stat-value highlight">7/8</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Simulate live user count update
+    function updateOnlineUsers() {
+        const baseCount = 42;
+        const variation = Math.floor(Math.random() * 10) - 5;
+        const newCount = Math.max(30, baseCount + variation);
+        
+        document.querySelectorAll('.live-stat-online').forEach(el => {
+            el.textContent = newCount;
+        });
+    }
+
+    // Update every 5 seconds
+    setInterval(updateOnlineUsers, 5000);
+</script>

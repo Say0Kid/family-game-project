@@ -1,0 +1,13 @@
+# Fichiers à ignorer lors du déploiement sur Render
+/tests
+/var/cache/*
+/var/log/*
+/var/sessions/*
+phpunit.xml.dist
+.phpunit.result.cache
+.env.test
+.env.local
+*.md
+.git
+.gitignore
+.editorconfig

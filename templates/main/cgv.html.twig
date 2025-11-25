@@ -1,0 +1,205 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Conditions Générales de Vente - Family Game{% endblock %}
+
+{% block body %}
+<style>
+    .cgv-page {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    .page-title {
+        font-size: 3rem;
+        color: #00CCFF;
+        text-align: center;
+        margin-bottom: 3rem;
+        text-shadow: 0 0 15px rgba(0, 204, 255, 0.6);
+    }
+
+    .cgv-section {
+        background: rgba(30, 30, 50, 0.6);
+        border: 2px solid rgba(0, 204, 255, 0.3);
+        border-radius: 15px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .cgv-section h2 {
+        color: #00CCFF;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid rgba(0, 204, 255, 0.3);
+        padding-bottom: 0.5rem;
+    }
+
+    .cgv-section h3 {
+        color: #FF5733;
+        font-size: 1.4rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .cgv-section p {
+        color: #EAEAEA;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+    }
+
+    .cgv-section ul {
+        color: #EAEAEA;
+        line-height: 1.8;
+        margin-left: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .cgv-section li {
+        margin-bottom: 0.5rem;
+    }
+
+    .cgv-section strong {
+        color: #00CCFF;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 2rem;
+        color: #00CCFF;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+        color: #FF5733;
+    }
+
+    @media (max-width: 768px) {
+        .cgv-page {
+            padding: 2rem 1rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+        }
+
+        .cgv-section {
+            padding: 1.5rem;
+        }
+
+        .cgv-section h2 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<div class="cgv-page">
+    <h1 class="page-title">📜 Conditions Générales de Vente</h1>
+
+    <div class="cgv-section">
+        <p><strong>Date de dernière mise à jour :</strong> {{ "now"|date("d/m/Y") }}</p>
+        <p>Les présentes Conditions Générales de Vente (CGV) régissent les ventes de produits proposés par Family Game SAS sur le site www.familygame.fr</p>
+    </div>
+
+    <div class="cgv-section">
+        <h2>Article 1 - Objet</h2>
+        <p>Les présentes CGV ont pour objet de définir les droits et obligations des parties dans le cadre de la vente en ligne de produits gaming proposés par Family Game SAS.</p>
+    </div>
+
+    <div class="cgv-section">
+        <h2>Article 2 - Prix</h2>
+        <p>Les prix de nos produits sont indiqués en euros toutes taxes comprises (TTC). Family Game SAS se réserve le droit de modifier ses prix à tout moment, mais les produits seront facturés sur la base des tarifs en vigueur au moment de la validation de la commande.</p>
+        <p>Les prix affichés comprennent la TVA applicable au jour de la commande.</p>
+    </div>
+
+    <div class="cgv-section">
+        <h2>Article 3 - Commandes</h2>
+        <h3>3.1 - Processus de commande</h3>
+        <p>Pour commander sur notre site, vous devez :</p>
+        <ul>
+            <li>Créer un compte client</li>
+            <li>Ajouter les produits souhaités au panier</li>
+            <li>Valider votre panier</li>
+            <li>Vérifier votre commande et l'adresse de livraison</li>
+            <li>Procéder au paiement</li>
+        </ul>
+        <h3>3.2 - Confirmation de commande</h3>
+        <p>Une confirmation de commande vous sera envoyée par email après validation du paiement.</p>
+    </div>
+
+    <div class="cgv-section">
+        <h2>Article 4 - Paiement</h2>
+        <p>Le paiement s'effectue par carte bancaire via une connexion sécurisée. Les modes de paiement acceptés sont :</p>
+        <ul>
+            <li>Carte bancaire (Visa, Mastercard, American Express)</li>
+            <li>PayPal</li>
+        </ul>
+        <p>Le débit de la carte bancaire est effectué au moment de la validation de la commande.</p>
+    </div>
+
+    <div class="cgv-section">
+        <h2>Article 5 - Livraison</h2>
+        <h3>5.1 - Zones de livraison</h3>
+        <p>Nous livrons en France métropolitaine, Corse et DOM-TOM.</p>
+        <h3>5.2 - Délais de livraison</h3>
+        <ul>
+            <li>France métropolitaine : 2 à 5 jours ouvrés</li>
+            <li>Corse et DOM-TOM : 5 à 10 jours ouvrés</li>
+        </ul>
+        <h3>5.3 - Frais de livraison</h3>
+        <p>Les frais de livraison sont calculés en fonction du poids et de la destination. Ils sont indiqués avant la validation de la commande.</p>
+        <p><strong>Livraison gratuite</strong> pour toute commande supérieure à 50€.</p>
+    </div>
+
+    <div class="cgv-section">
+        <h2>Article 6 - Droit de rétractation</h2>
+        <p>Conformément aux articles L.221-18 et suivants du Code de la consommation, vous disposez d'un délai de <strong>14 jours</strong> à compter de la réception de votre commande pour exercer votre droit de rétractation.</p>
+        <h3>Conditions de retour :</h3>
+        <ul>
+            <li>Le produit doit être retourné dans son emballage d'origine</li>
+            <li>Le produit ne doit pas avoir été déballé ou utilisé</li>
+            <li>Les produits scellés (jeux vidéo) ne peuvent être retournés une fois descellés pour des raisons d'hygiène</li>
+        </ul>
+        <p>Pour exercer votre droit de rétractation, contactez-nous à : <strong>contact@familygame.fr</strong></p>
+        <p>Les frais de retour sont à la charge du client, sauf en cas de produit défectueux.</p>
+    </div>
+
+    <div class="cgv-section">
+        <h2>Article 7 - Garanties</h2>
+        <h3>7.1 - Garantie légale de conformité</h3>
+        <p>Tous nos produits bénéficient de la garantie légale de conformité (articles L.217-4 à L.217-14 du Code de la consommation) et de la garantie contre les vices cachés (articles 1641 à 1649 du Code civil).</p>
+        <h3>7.2 - Garantie commerciale</h3>
+        <p>En plus des garanties légales, les produits peuvent bénéficier d'une garantie fabricant dont les conditions sont précisées sur la fiche produit.</p>
+    </div>
+
+    <div class="cgv-section">
+        <h2>Article 8 - Service client</h2>
+        <p>Notre service client est à votre disposition pour toute question :</p>
+        <ul>
+            <li><strong>Email :</strong> contact@familygame.fr</li>
+            <li><strong>Téléphone :</strong> +33 1 23 45 67 89 (du lundi au vendredi, 9h-18h)</li>
+        </ul>
+    </div>
+
+    <div class="cgv-section">
+        <h2>Article 9 - Protection des données</h2>
+        <p>Vos données personnelles sont traitées conformément à notre politique de confidentialité et au RGPD. Pour plus d'informations, consultez nos <a href="{{ path('app_legal') }}" style="color: #00CCFF;">mentions légales</a>.</p>
+    </div>
+
+    <div class="cgv-section">
+        <h2>Article 10 - Médiation</h2>
+        <p>Conformément à l'article L.612-1 du Code de la consommation, nous proposons un dispositif de médiation de la consommation. L'entité de médiation retenue est :</p>
+        <p><strong>Médiateur de la consommation CNPM - MÉDIATION</strong></p>
+        <p>27 avenue de la Libération - 42400 SAINT-CHAMOND</p>
+        <p>Site web : <a href="https://www.cnpm-mediation-consommation.eu" target="_blank" style="color: #00CCFF;">www.cnpm-mediation-consommation.eu</a></p>
+    </div>
+
+    <div class="cgv-section">
+        <h2>Article 11 - Droit applicable</h2>
+        <p>Les présentes CGV sont soumises au droit français. Tout litige relatif à leur interprétation et/ou à leur exécution relève des tribunaux français compétents.</p>
+    </div>
+
+    <a href="{{ path('app_home') }}" class="back-link">← Retour à l'accueil</a>
+</div>
+{% endblock %}

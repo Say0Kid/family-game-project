@@ -1,0 +1,131 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Dashboard - Family Game{% endblock %}
+
+{% block body %}
+<!-- Bannière Hero -->
+<div style="width: 100vw; margin-left: calc(-50vw + 50%); position: relative; overflow: hidden; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 60px 0; border-bottom: 2px solid rgba(0, 204, 255, 0.3);">
+    <div class="container" style="position: relative; z-index: 2;">
+        <div style="text-align: center;">
+            <h1 style="font-size: 48px; font-weight: 800; background: linear-gradient(135deg, #00CCFF, #FF5733); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 3px;">
+                Mon Dashboard
+            </h1>
+            <p style="font-size: 20px; color: #999; margin: 0;">
+                Bienvenue {{ app.user.email }} !
+            </p>
+        </div>
+    </div>
+    
+    <!-- Effet de grille cyberpunk -->
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0, 204, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 204, 255, 0.03) 1px, transparent 1px); background-size: 50px 50px; pointer-events: none;"></div>
+</div>
+
+{% include 'partials/live_stats_banner.html.twig' %}
+
+<div class="container" style="margin-top: 50px; margin-bottom: 50px;">
+    <!-- Statistiques -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-bottom: 50px;">
+        <!-- Total Commandes -->
+        <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 30px; border-radius: 15px; border: 2px solid rgba(0, 204, 255, 0.3); position: relative; overflow: hidden;">
+            <div style="position: relative; z-index: 2;">
+                <div style="color: #00CCFF; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 600;">Total Commandes</div>
+                <div style="font-size: 42px; font-weight: 800; color: #fff; margin-bottom: 5px;">{{ totalOrders }}</div>
+                <div style="color: #999; font-size: 13px;">Commandes passées</div>
+            </div>
+            <div style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: radial-gradient(circle, rgba(0, 204, 255, 0.1) 0%, transparent 70%);"></div>
+        </div>
+
+        <!-- Total Dépensé -->
+        <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 30px; border-radius: 15px; border: 2px solid rgba(255, 87, 51, 0.3); position: relative; overflow: hidden;">
+            <div style="position: relative; z-index: 2;">
+                <div style="color: #FF5733; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 600;">Total Dépensé</div>
+                <div style="font-size: 42px; font-weight: 800; color: #fff; margin-bottom: 5px;">{{ (totalSpent / 100)|number_format(2, ',', ' ') }}€</div>
+                <div style="color: #999; font-size: 13px;">Montant total</div>
+            </div>
+            <div style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: radial-gradient(circle, rgba(255, 87, 51, 0.1) 0%, transparent 70%);"></div>
+        </div>
+
+        <!-- Commandes en cours -->
+        <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 30px; border-radius: 15px; border: 2px solid rgba(255, 204, 0, 0.3); position: relative; overflow: hidden;">
+            <div style="position: relative; z-index: 2;">
+                <div style="color: #FFCC00; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 600;">En Cours</div>
+                <div style="font-size: 42px; font-weight: 800; color: #fff; margin-bottom: 5px;">{{ pendingOrders }}</div>
+                <div style="color: #999; font-size: 13px;">En traitement</div>
+            </div>
+            <div style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: radial-gradient(circle, rgba(255, 204, 0, 0.1) 0%, transparent 70%);"></div>
+        </div>
+
+        <!-- Commandes complétées -->
+        <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 30px; border-radius: 15px; border: 2px solid rgba(0, 255, 127, 0.3); position: relative; overflow: hidden;">
+            <div style="position: relative; z-index: 2;">
+                <div style="color: #00FF7F; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 600;">Complétées</div>
+                <div style="font-size: 42px; font-weight: 800; color: #fff; margin-bottom: 5px;">{{ completedOrders }}</div>
+                <div style="color: #999; font-size: 13px;">Livrées</div>
+            </div>
+            <div style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: radial-gradient(circle, rgba(0, 255, 127, 0.1) 0%, transparent 70%);"></div>
+        </div>
+    </div>
+
+    <!-- Liste des commandes -->
+    <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 40px; border-radius: 15px; border: 2px solid rgba(0, 204, 255, 0.3);">
+        <h2 style="color: #00CCFF; margin-bottom: 30px; font-size: 28px; font-weight: 700;">Mes Commandes</h2>
+
+        {% if orders is empty %}
+            <div style="text-align: center; padding: 60px 20px;">
+                <div style="font-size: 72px; margin-bottom: 20px; opacity: 0.3;">📦</div>
+                <p style="color: #999; font-size: 18px; margin-bottom: 30px;">Vous n'avez pas encore passé de commande</p>
+                <a href="{{ path('app_shop') }}" style="display: inline-block; padding: 15px 40px; background: linear-gradient(135deg, #FF5733, #CC4429); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.3s;">
+                    Découvrir la boutique
+                </a>
+            </div>
+        {% else %}
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid rgba(0, 204, 255, 0.3);">
+                            <th style="padding: 15px; text-align: left; color: #00CCFF; font-weight: 600; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Référence</th>
+                            <th style="padding: 15px; text-align: left; color: #00CCFF; font-weight: 600; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Date</th>
+                            <th style="padding: 15px; text-align: left; color: #00CCFF; font-weight: 600; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Montant</th>
+                            <th style="padding: 15px; text-align: left; color: #00CCFF; font-weight: 600; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Statut</th>
+                            <th style="padding: 15px; text-align: center; color: #00CCFF; font-weight: 600; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); transition: background-color 0.3s;" onmouseover="this.style.backgroundColor='rgba(0, 204, 255, 0.05)'" onmouseout="this.style.backgroundColor='transparent'">
+                                <td style="padding: 20px 15px; color: #fff; font-weight: 600;">{{ order.reference }}</td>
+                                <td style="padding: 20px 15px; color: #999;">{{ order.createdAt|date('d/m/Y à H:i') }}</td>
+                                <td style="padding: 20px 15px; color: #FF5733; font-weight: 700; font-size: 18px;">{{ (order.totalAmount / 100)|number_format(2, ',', ' ') }}€</td>
+                                <td style="padding: 20px 15px;">
+                                    {% if order.status == 'pending' %}
+                                        <span style="background: rgba(255, 204, 0, 0.2); color: #FFCC00; padding: 6px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">En cours</span>
+                                    {% elseif order.status == 'completed' %}
+                                        <span style="background: rgba(0, 255, 127, 0.2); color: #00FF7F; padding: 6px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Complétée</span>
+                                    {% elseif order.status == 'cancelled' %}
+                                        <span style="background: rgba(255, 87, 51, 0.2); color: #FF5733; padding: 6px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Annulée</span>
+                                    {% else %}
+                                        <span style="background: rgba(255, 255, 255, 0.1); color: #999; padding: 6px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">{{ order.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td style="padding: 20px 15px; text-align: center;">
+                                    <a href="{{ path('app_dashboard_order', {reference: order.reference}) }}" style="padding: 10px 20px; background: rgba(0, 204, 255, 0.1); color: #00CCFF; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid rgba(0, 204, 255, 0.3); transition: all 0.3s; display: inline-block;">
+                                        Détails
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    a[href*="app_dashboard_order"]:hover {
+        background: rgba(0, 204, 255, 0.2) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 204, 255, 0.3);
+    }
+</style>
+{% endblock %}

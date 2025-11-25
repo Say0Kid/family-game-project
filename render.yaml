@@ -1,0 +1,40 @@
+services:
+    # Service Web (Application Symfony)
+    - type: web
+      name: family-game
+      runtime: php
+      region: frankfurt # Serveur en Europe (proche de la France)
+      plan: free
+      buildCommand: |
+          composer install --no-dev --optimize-autoloader
+          php bin/console cache:clear --env=prod --no-warmup
+          php bin/console cache:warmup --env=prod
+          php bin/console asset-map:compile
+      startCommand: php -S 0.0.0.0:$PORT -t public
+      envVars:
+          - key: APP_ENV
+            value: prod
+          - key: APP_DEBUG
+            value: 0
+          - key: APP_SECRET
+            generateValue: true
+          - key: DATABASE_URL
+            fromDatabase:
+                name: family-game-db
+                property: connectionString
+          - key: MESSENGER_TRANSPORT_DSN
+            value: doctrine://default?auto_setup=0
+          - key: MAILER_DSN
+            value: null://null
+          - key: DEFAULT_URI
+            sync: false
+      autoDeploy: true # Déploiement automatique à chaque push Git
+
+    # Base de données PostgreSQL
+    - type: pgsql
+      name: family-game-db
+      region: frankfurt
+      plan: free
+      databaseName: family_game
+      user: family_game_user
+      ipAllowList: [] # Permettre toutes les IPs (nécessaire pour Render)

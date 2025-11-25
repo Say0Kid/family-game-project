@@ -1,0 +1,163 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mentions légales - Family Game{% endblock %}
+
+{% block body %}
+<style>
+    .legal-page {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    .page-title {
+        font-size: 3rem;
+        color: #00CCFF;
+        text-align: center;
+        margin-bottom: 3rem;
+        text-shadow: 0 0 15px rgba(0, 204, 255, 0.6);
+    }
+
+    .legal-section {
+        background: rgba(30, 30, 50, 0.6);
+        border: 2px solid rgba(0, 204, 255, 0.3);
+        border-radius: 15px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .legal-section h2 {
+        color: #00CCFF;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid rgba(0, 204, 255, 0.3);
+        padding-bottom: 0.5rem;
+    }
+
+    .legal-section h3 {
+        color: #FF5733;
+        font-size: 1.4rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .legal-section p {
+        color: #EAEAEA;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+    }
+
+    .legal-section ul {
+        color: #EAEAEA;
+        line-height: 1.8;
+        margin-left: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .legal-section li {
+        margin-bottom: 0.5rem;
+    }
+
+    .legal-section strong {
+        color: #00CCFF;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 2rem;
+        color: #00CCFF;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+        color: #FF5733;
+    }
+
+    @media (max-width: 768px) {
+        .legal-page {
+            padding: 2rem 1rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+        }
+
+        .legal-section {
+            padding: 1.5rem;
+        }
+
+        .legal-section h2 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<div class="legal-page">
+    <h1 class="page-title">⚖️ Mentions légales</h1>
+
+    <div class="legal-section">
+        <h2>1. Informations légales</h2>
+        <p><strong>Nom du site :</strong> Family Game</p>
+        <p><strong>Propriétaire :</strong> Family Game SAS</p>
+        <p><strong>Adresse :</strong> 123 Rue du Gaming, 75001 Paris, France</p>
+        <p><strong>Email :</strong> contact@familygame.fr</p>
+        <p><strong>Téléphone :</strong> +33 1 23 45 67 89</p>
+        <p><strong>SIRET :</strong> 123 456 789 00010</p>
+        <p><strong>N° TVA intracommunautaire :</strong> FR12345678901</p>
+    </div>
+
+    <div class="legal-section">
+        <h2>2. Hébergement</h2>
+        <p><strong>Hébergeur :</strong> OVH SAS</p>
+        <p><strong>Adresse :</strong> 2 rue Kellermann, 59100 Roubaix, France</p>
+        <p><strong>Téléphone :</strong> 1007 (numéro non surtaxé)</p>
+    </div>
+
+    <div class="legal-section">
+        <h2>3. Propriété intellectuelle</h2>
+        <p>L'ensemble du contenu présent sur le site Family Game (textes, images, logos, icônes, vidéos, etc.) est la propriété exclusive de Family Game SAS ou de ses partenaires.</p>
+        <p>Toute reproduction, distribution, modification, adaptation, retransmission ou publication de ces différents éléments est strictement interdite sans l'accord exprès par écrit de Family Game SAS.</p>
+    </div>
+
+    <div class="legal-section">
+        <h2>4. Protection des données personnelles</h2>
+        <p>Conformément à la loi « Informatique et Libertés » du 6 janvier 1978 modifiée et au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition au traitement de vos données personnelles.</p>
+        <p>Pour exercer ces droits, vous pouvez nous contacter à l'adresse suivante : <strong>contact@familygame.fr</strong></p>
+        <h3>Données collectées</h3>
+        <ul>
+            <li>Adresse email lors de la création de compte</li>
+            <li>Informations de navigation (cookies)</li>
+            <li>Historique des commandes</li>
+        </ul>
+        <h3>Utilisation des données</h3>
+        <p>Vos données personnelles sont utilisées uniquement pour :</p>
+        <ul>
+            <li>La gestion de votre compte client</li>
+            <li>Le traitement de vos commandes</li>
+            <li>L'envoi de newsletters (avec votre consentement)</li>
+            <li>L'amélioration de nos services</li>
+        </ul>
+    </div>
+
+    <div class="legal-section">
+        <h2>5. Cookies</h2>
+        <p>Ce site utilise des cookies pour améliorer votre expérience de navigation. Les cookies sont de petits fichiers texte stockés sur votre appareil.</p>
+        <p>Vous pouvez désactiver les cookies dans les paramètres de votre navigateur, mais cela peut affecter certaines fonctionnalités du site.</p>
+    </div>
+
+    <div class="legal-section">
+        <h2>6. Responsabilité</h2>
+        <p>Family Game SAS s'efforce d'assurer au mieux l'exactitude et la mise à jour des informations diffusées sur ce site. Toutefois, Family Game SAS ne peut garantir l'exactitude, la précision ou l'exhaustivité des informations mises à disposition sur ce site.</p>
+        <p>En conséquence, Family Game SAS décline toute responsabilité pour toute imprécision, inexactitude ou omission portant sur des informations disponibles sur le site.</p>
+    </div>
+
+    <div class="legal-section">
+        <h2>7. Litiges</h2>
+        <p>Les présentes mentions légales sont régies par le droit français. En cas de litige et à défaut d'accord amiable, le litige sera porté devant les tribunaux français compétents.</p>
+    </div>
+
+    <a href="{{ path('app_home') }}" class="back-link">← Retour à l'accueil</a>
+</div>
+{% endblock %}
